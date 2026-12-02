@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Arcis Saxophon Quartett//Konzerte//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:arcis-2026-12-17-neue-ziegelei@arcis.de
+DTSTAMP:20261202T102409Z
+DTSTART:20261217T180000Z
+DTEND:20261217T193000Z
+SUMMARY:18 Jahre Arcis · Quirky Nightclub Chronicles
+LOCATION:Neue Ziegelei\, Ruth-Drexel-Straße 34\, 81927 München
+DESCRIPTION:Das Arcis Saxophon Quartett feiert seinen 18. Geburtstag mit Qu
+ irky Nightclub Chronicles.\n\nKarten: kultur-neueziegelei@brk-muenchen.de 
+ oder Restkarten an der Abendkasse. Eintritt nach Wahl: 5 €\, 12 € oder
+  18 €.\nhttps://arcis.de/18jahre
+URL:https://arcis.de/18jahre
+END:VEVENT
+END:VCALENDAR
