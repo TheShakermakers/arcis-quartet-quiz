@@ -217,18 +217,38 @@
       color: var(--muted);
     }
     .box-office strong { color: var(--paper); font-size: clamp(1.05rem, 2.1vw, 1.25rem); }
-    .ticket-actions { display: grid; grid-template-columns: minmax(0, 24rem); gap: .55rem; align-self: center; }
-    .copy-email {
-      position: relative;
+    .ticket-actions {
+      display: grid;
+      gap: .8rem;
+      width: min(100%, 30rem);
+      align-self: start;
+    }
+    .reservation {
+      border: 1px solid var(--accent);
+      border-radius: .75rem;
+      background: var(--calendar-rail);
+    }
+    .reservation .ticket-button {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .7rem;
-      min-height: 2.75rem;
-      width: 100%;
-      padding: .35rem .7rem;
       border: 0;
-      border-radius: .25rem;
+      border-radius: .67rem .67rem 0 0;
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .reservation .ticket-button:hover { background: var(--accent-hover); }
+    .reservation .ticket-button:focus-visible { outline-color: var(--on-accent); outline-offset: -4px; }
+    .ticket-actions > .ticket-button { border-radius: .75rem; background: var(--side-b); }
+    .ticket-actions > .ticket-button:hover { background: var(--calendar-hover); color: var(--paper); }
+    .copy-email {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 5rem;
+      align-items: center;
+      gap: .7rem;
+      min-height: 3.125rem;
+      width: 100%;
+      padding: .45rem .75rem .45rem 1rem;
+      border: 0;
+      border-radius: 0 0 .67rem .67rem;
       color: var(--muted);
       background: transparent;
       font: inherit;
@@ -237,27 +257,33 @@
       overflow-wrap: anywhere;
       cursor: pointer;
     }
-    .copy-email:hover { color: var(--paper); background: var(--calendar-rail); }
-    .copy-mark {
-      position: relative;
-      width: .72rem;
-      height: .8rem;
-      flex: none;
-      margin-right: .18rem;
-      color: var(--accent);
-      border: 1px solid;
-      border-radius: .15rem;
+    .copy-email:hover { color: var(--paper); background: var(--calendar-hover); }
+    .copy-email:focus-visible { outline-offset: -4px; }
+    .copy-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 1.8rem;
+      border: 1px solid var(--line);
+      border-radius: .32rem;
+      color: var(--accent-hover);
+      font-size: .75rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .copy-mark::after {
-      content: "";
+    .copy-email[data-copy-state="copied"] .copy-label {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .copy-status {
       position: absolute;
-      inset: -.2rem -.2rem .15rem .15rem;
-      border-top: 1px solid;
-      border-right: 1px solid;
-      border-radius: 0 .15rem 0 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
-    .copy-status { color: var(--accent-hover); font-size: .82rem; padding-inline: .7rem; }
-    .copy-status:empty { position: absolute; }
 
     @media (max-width: 55rem) {
       .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -280,6 +306,7 @@
     @media (max-width: 23rem) {
       .calendar-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .calendar-options a { padding-inline: .65rem; }
+      .copy-email { grid-template-columns: minmax(0, 1fr) 4.5rem; gap: .5rem; padding-inline: .7rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -322,12 +349,14 @@
         <p class="box-office"><strong>Karten auch an der Abendkasse</strong><span>Ab 18:30 Uhr vor Ort.</span></p>
       </div>
       <div class="ticket-actions">
-        <a class="ticket-button" href="mailto:kultur-neueziegelei@brk-muenchen.de?subject=Kartenreservierung%20f%C3%BCr%2018%20Jahre%20Arcis%20am%2017.12.2026&amp;body=Hallo%20liebes%20Team%20der%20Neuen%20Ziegelei%2C%0A%0Aich%20w%C3%BCrde%20gern%20Karten%20f%C3%BCr%20das%20Arcis-Konzert%20am%2017.12.%20reservieren.%0A%0AAnzahl%20der%20Karten%3A%20%0APreis%20pro%20Karte%20(5%20%E2%82%AC%2C%2012%20%E2%82%AC%20oder%2018%20%E2%82%AC)%3A%20%0AName%3A%20%0A%0AVielen%20Dank!">Karten per Mail reservieren<span class="arrow" aria-hidden="true"></span></a>
-        <button class="copy-email" id="copy-email" type="button" aria-label="E-Mail-Adresse kultur-neueziegelei@brk-muenchen.de kopieren" title="E-Mail-Adresse kopieren">
-          <span id="reservation-address">kultur-neueziegelei@brk-muenchen.de</span><span class="copy-mark" aria-hidden="true"></span>
-        </button>
+        <div class="reservation">
+          <a class="ticket-button" href="mailto:kultur-neueziegelei@brk-muenchen.de?subject=Kartenreservierung%20f%C3%BCr%2018%20Jahre%20Arcis%20am%2017.12.2026&amp;body=Hallo%20liebes%20Team%20der%20Neuen%20Ziegelei%2C%0A%0Aich%20w%C3%BCrde%20gern%20Karten%20f%C3%BCr%20das%20Arcis-Konzert%20am%2017.12.%20reservieren.%0A%0AAnzahl%20der%20Karten%3A%20%0APreis%20pro%20Karte%20(5%20%E2%82%AC%2C%2012%20%E2%82%AC%20oder%2018%20%E2%82%AC)%3A%20%0AName%3A%20%0A%0AVielen%20Dank!">Karten per Mail reservieren<span class="arrow" aria-hidden="true"></span></a>
+          <button class="copy-email" id="copy-email" type="button" aria-label="E-Mail-Adresse kultur-neueziegelei@brk-muenchen.de kopieren">
+            <span id="reservation-address">kultur-neueziegelei@brk-muenchen.de</span><span class="copy-label" id="copy-label" aria-hidden="true">Kopieren</span>
+          </button>
+          <p class="copy-status" id="copy-status" role="status"></p>
+        </div>
         <a class="ticket-button" href="https://arcis.de/18jahre">Zum Konzertprogramm<span class="arrow" aria-hidden="true"></span></a>
-        <p class="copy-status" id="copy-status" role="status"></p>
       </div>
     </section>
   </main>
@@ -343,11 +372,17 @@
 
     const copyEmail = document.getElementById("copy-email");
     const reservationAddress = document.getElementById("reservation-address");
+    const copyLabel = document.getElementById("copy-label");
     const copyStatus = document.getElementById("copy-status");
+    function showCopyFeedback(copied) {
+      copyEmail.dataset.copyState = copied ? "copied" : "selected";
+      copyLabel.textContent = copied ? "Kopiert" : "Markiert";
+      copyStatus.textContent = copied ? "E-Mail-Adresse kopiert." : "Adresse markiert. Du kannst sie jetzt kopieren.";
+    }
     copyEmail.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(reservationAddress.textContent);
-        copyStatus.textContent = "E-Mail-Adresse kopiert.";
+        showCopyFeedback(true);
       } catch {
         const range = document.createRange();
         range.selectNodeContents(reservationAddress);
@@ -360,7 +395,8 @@
         } catch {
           // Keep the address selected for manual copying.
         }
-        copyStatus.textContent = copied ? "E-Mail-Adresse kopiert." : "Adresse markiert. Du kannst sie jetzt kopieren.";
+        if (copied) selection.removeAllRanges();
+        showCopyFeedback(copied);
       }
     });
   </script>
